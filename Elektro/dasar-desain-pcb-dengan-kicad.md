@@ -1,4 +1,4 @@
-# NOTE 1: KiCad Basic
+# Dasar Desain PCB dengan KiCad
 
 ## 1. Pendahuluan
 Cakupan Catatan:

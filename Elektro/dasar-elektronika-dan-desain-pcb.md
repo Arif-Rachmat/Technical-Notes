@@ -1,4 +1,4 @@
-# NOTE 0: Konsep Dasar dan Peristilahan Rangkaian Elektronika & Desain PCB
+# Dasar Elektronika dan Desain PCB
 
 ## **1. Alur Desain PCB**
 Proses desain PCB terdiri dari empat tahapan utama:
