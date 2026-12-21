@@ -2,9 +2,11 @@
 
 ## 1. Pendahuluan
 
-Praktikum pertama mencakup pembuatan proyek, flashing, debugging dan pengembangan dengan HAL serta LL. Mulai dengan LED berkedip, lalu tambahkan UART melalui CubeMX dan pastikan kode LED tetap bekerja setelah regenerasi.
+Catatan ini membahas alur kerja (*workflow*) dalam pembuatan *firmware* untuk mikrokontroler STM32, contohnya Blue Pill. Mulai dari konfigurasi perangkat keras hingga pengujian program. Contoh yang akan dibuat adalah pengendalian LED dan komunikasi serial UART, untuk mempelajari dua pendekatan dan framework pemrogramman periferal yang umum digunakan dalam STM32, yakni *Hardware Abstraction Layer* (HAL) yang menyediakan fungsi-fungsi untuk menjalankan operasi seperti mengirim satu blok data, dan *Low-Layer* (LL) memberi kendali lebih langsung atas register periferal.
 
-Contoh mengasumsikan **STM32F103C8T6, kristal 8 MHz dan LED PC13 aktif rendah**. Cocokkan dengan tulisan IC, osilator dan skema papan.
+Alur kerja dimulai dengan mengatur pin, sumber *clock*, dan periferal di STM32CubeMX. Konfigurasi disimpan dalam berkas `.ioc` dan digunakan untuk menghasilkan kode inisialisasi. Kode aplikasi kemudian dikembangkan dan dikompilasi menggunakan STM32CubeIDE atau Visual Studio Code dengan ekstensi STM32CubeIDE. Setelah *firmware* ditulis ke memori *flash*, fungsi program diperiksa melalui pengamatan kedipan LED dan penelusuran eksekusi dengan *debugger*. Penambahan UART pada proyek yang sama memperlihatkan cara memperbarui konfigurasi dan menghasilkan ulang kode inisialisasi tanpa kehilangan kode aplikasi.
+
+Contoh yang digunakan mengasumsikan menggunakan Blue-Pill dengan kristal 8 MHz dan LED Active-Low pada PC13. Periksa penandaan komponen dan skema papan sebelum mengikuti konfigurasi ini.
 
 ```mermaid
 flowchart LR
@@ -17,25 +19,18 @@ flowchart LR
  F --> G["Reset → uji LED PC13"]
 ```
 
-CubeMX menyimpan konfigurasi dan menghasilkan kode awal. Kompiler menerjemahkan berkas C menjadi objek. Linker menyatukan objek dan menempatkan kode serta data sesuai peta memori. Debugger memakai simbol ELF untuk menghubungkan instruksi ke baris C. **Generate Code saja belum mengubah flash.**
-
 ## 2. CubeMX
 
 ### 2.1 Siapkan perangkat lunak dan probe
 
+Metode paling mudah dan murah dalam menghubungkan STM32 dengan komputer untuk memprogram ataupun debugging adalah dengan menggunakan Clone ST-Link V2 yang banyak beredar murah di pasaran. 
+
 Pasang [STM32CubeMX](https://www.st.com/en/development-tools/stm32cubemx.html) dan paket **STM32Cube MCU Package for STM32F1** melalui Help → Manage embedded software packages atau saat diminta generator. Pilih salah satu IDE di bawah. Gunakan [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html) untuk menguji koneksi secara terpisah.
 
-Matikan catu dan hubungkan berdasarkan nama sinyal. Urutan header berbeda antarproduk.
+Matikan catu dan hubungkan berdasarkan nama sinyal (SWCLK, SWDIO, 3v3, dan GND antara ST-Link dengan STM32). Contoh untuk Blue-Pill:
 
-| ST-LINK | Blue Pill | Fungsi |
-|---|---|---|
-| SWDIO | PA13 | Data dua arah |
-| SWCLK | PA14 | Clock debug |
-| GND | GND | Acuan bersama |
-| VTref bila tersedia | 3V3 target | Pengindra tegangan |
-| NRST bila tersedia | R / NRST | Reset dari probe |
+![](/Elektro/Resources/STM32/71-000.png)
 
-Gunakan satu sumber catu, misalnya USB papan. Bedakan VTref dari keluaran daya 3V3 pada probe. Atur BOOT0 ke 0 agar reset menjalankan flash. Pilih SWD di programmer dan periksa identitas MCU. Putuskan sesi programmer sebelum memulai debugger.
 
 ### 2.2 Buat proyek dari MCU
 
@@ -281,13 +276,13 @@ Ketiga potongan berada di lokasi berbeda. Terapkan pola ini setelah membuat app.
 
 Saat reset, startup menyiapkan lingkungan C dan memanggil main. HAL_Init menyiapkan layanan dasar termasuk tick, SystemClock_Config mengatur sumber clock, lalu MX_GPIO_Init dan MX_SPI1_Init mengonfigurasi periferal. HAL_SPI_Init dapat memanggil HAL_SPI_MspInit untuk menyiapkan sumber daya perangkat keras. **Init belum tentu memulai operasi**. Timer, misalnya, biasanya masih memerlukan fungsi Start.
 
-### 7.1 LED dengan dan tanpa penundaan
+### 7.1 LED dengan Delay *Blocking* dan *Non-Blocking*
 
 Masukkan dua baris ini di blok 3. Satu periode lengkap memerlukan dua perubahan, sehingga interval 250 ms menghasilkan 2 Hz.
 
 ```c
 HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
-HAL_Delay(250);
+HAL_Delay(250); // Fungsi delay melakukan blocking dengan membuang-buang siklus clock sebagai delay
 ```
 
 Saat menambahkan komunikasi, ganti kedua baris dengan contoh berikut. Selisih unsigned tetap bekerja saat tick 32 bit kembali ke nol. Loop dapat melayani pekerjaan lain di antara dua perubahan LED.
@@ -295,7 +290,8 @@ Saat menambahkan komunikasi, ganti kedua baris dengan contoh berikut. Selisih un
 ```c
 static uint32_t last_ms;
 uint32_t now = HAL_GetTick();
-if ((uint32_t)(now - last_ms) >= 250U) {
+if ((uint32_t)(now - last_ms) >= 250U) { 
+    // Cara ini disebut polling atau sampling. Disebut Non-Blocking karena bila belum waktunya maka CPU bebas memproses instruksi atau blok program lainnya
     last_ms = now;
     HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
 }
