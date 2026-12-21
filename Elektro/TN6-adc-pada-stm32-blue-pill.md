@@ -675,136 +675,13 @@ Gunakan fungsi di [adc_math.h](Resources/ADC/adc_math.h). Letakkan buffer besar 
 
 Misalkan pada dua tegangan yang sama ADC1 membaca 500 dan 3500, ADC2 membaca 514 dan 3484. Koreksi linear ADC2 ke skala ADC1 adalah $D'_2=500+(D_2-514)\times3000/2970$. Untuk kode 1999 hasilnya 2000. Hitung menggunakan tipe bertanda agar pengurangan tidak mengalami unsigned wrap. Uji kembali pada titik ketiga dan periksa sisa galat.
 
-### 9.5 Memilih mode berdasarkan tujuan
+### 9.5 Tips memilih mode
 
 Untuk 10 kHz dan target 10 sampel per periode pada dua jalur, dual simultaneous 100 kS/s per kanal adalah titik awal yang mudah dianalisis. Untuk satu gelombang 200 kHz, fast interleaved 1,714 MS/s memberikan sekitar 8,57 sampel per periode. Sebelum memilihnya, periksa impedansi sumber, aliasing dan mismatch. Jika tujuan utamanya resolusi frekuensi pada sinyal lambat, gunakan trigger lebih rendah dan rekaman lebih panjang.
 
+## 10. Penerapan pada pengukuran impedansi dan tomografi
 
-## 10. Karakterisasi dan validasi ADC
-
-### 10.1 Uji DC, histogram dan linearitas
-
-Tujuan uji DC adalah memisahkan tiga pertanyaan. Apakah rata-rata hasil mendekati nilai referensi? Seberapa besar variasi hasil jika input dijaga konstan? Apakah hubungan kode dengan tegangan tetap linear di seluruh rentang?
-
-![DS5319, Gambar 37, hlm. 76. Definisi error offset, gain dan linearitas pada kurva transfer.](Resources/ADC/error.png)
-
-*DS5319, Gambar 37, hlm. 76. Definisi error offset, gain dan linearitas pada kurva transfer.*
-
-1. Ukur VDDA dan suhu sekitar. Pilih satu konfigurasi clock, sampling time dan trigger. Rekam revisi firmware agar pengujian bisa diulang.
-2. Hubungkan sumber DC berimpedansi rendah. Uji titik sekitar 10%, 50% dan 90% skala. Tambahkan titik dekat kedua ujung untuk memeriksa saturasi. Gunakan multimeter untuk memperoleh tegangan aktual pada pin.
-3. Setelah stabil, ambil sedikitnya 1.024 sampel per titik sebagai awal. Hitung mean, simpangan baku, minimum, maksimum dan histogram. Ulangi dengan beban digital berbeda.
-4. Bandingkan rata-rata terhadap referensi. Gunakan dua titik untuk kalibrasi gain dan offset, lalu nilai residu pada titik yang tidak dipakai saat fitting.
-
-Untuk deret kode $D_i$, hitung rata-rata dan noise RMS setelah komponen DC dihilangkan.
-
-$$
-\bar D=\frac{1}{N}\sum_i D_i,\qquad
-D_{noise,rms}=\sqrt{\frac{1}{N}\sum_i(D_i-\bar D)^2}.
-$$
-
-Contoh histogram sintetis berisi 100 hasil.
-
-| Kode | 2046 | 2047 | 2048 | 2049 | 2050 |
-|---|---:|---:|---:|---:|---:|
-| Jumlah | 2 | 18 | 60 | 18 | 2 |
-
-Mean = 2048. Varians = $(2\times4+18+18+2\times4)/100=0{,}52$ kode². Noise RMS sekitar 0,721 LSB atau 0,581 mV pada VDDA 3,30 V. Rentang peak-to-peak adalah empat LSB. Jika sampel berkorelasi, menambah jumlah sampel tidak selalu menurunkan noise rata-rata sesuai $1/\sqrt N$.
-
-**Contoh C untuk statistik satu blok** — gunakan algoritma Welford agar tidak perlu menyimpan jumlah kuadrat kode mentah. Hitung sesudah buffer stabil.
-
-```c
-double mean = 0.0, m2 = 0.0;
-for (unsigned i = 0; i < n; ++i) {
-    double delta = x[i] - mean;
-    mean += delta / (i + 1U);
-    m2 += delta * (x[i] - mean);
-}
-double rms_code = n ? sqrt(m2 / n) : 0.0;
-```
-
-Untuk estimasi simpangan baku sampel, gunakan pembagi $N-1$ bila $N>1$. Histogram lengkap 4.096 bin dengan penghitung 32 bit memerlukan 16 KiB. SRAM C8 hanya 20 KiB. Untuk uji DC, simpan rentang sempit di sekitar mean dan penghitung di luar rentang, atau lakukan analisis setelah akuisisi.
-
-**DNL dan INL** — misalkan $T_k$ adalah tegangan transisi memasuki kode $k$. Lebar kode $W_k=T_{k+1}-T_k$. DNL dalam LSB dihitung sebagai $W_k/q-1$. Lebar 1,2 LSB memberi DNL +0,2 LSB. Kode dengan lebar nol memiliki DNL −1 LSB dan tidak muncul sebagai rentang tegangan.
-
-INL mengukur selisih antara posisi transisi aktual dan garis acuan setelah koreksi yang disepakati. Nyatakan apakah menggunakan *endpoint* atau *best fit*. Untuk uji *code density*, gunakan ramp linear yang mencakup rentang ADC, banyak sampel per kode dan abaikan bin ujung yang terpotong. Jika ekspektasi 200 hit per kode dan sebuah bin berisi 230, estimasi DNL sekitar +0,15 LSB. Histogram sinus memerlukan distribusi acuan sinus. Histogram DC saja tidak bisa menentukan DNL seluruh ADC.
-
-### 10.2 Uji sinus dan FFT
-
-Gunakan sinus dengan distorsi sumber lebih kecil daripada distorsi yang ingin diukur. Pertahankan bias DC agar kedua puncak tidak terpotong. Untuk uji awal, atur rentang sekitar 0,3 hingga 3,0 V dan bandingkan amplitudo pada pin dengan osiloskop.
-
-Sampling koheren terjadi bila $f_{in}=k f_s/N$ dengan $k$ bilangan bulat. Untuk $N=1024$, $f_s=100000$ dan $k=103$, pilih 10.058,59375 Hz. Karena 103 dan 1024 relatif prima, titik fase tersebar baik. Cek frekuensi aktual sumber. Perbedaan kecil antara clock DDS dan ADC dapat menghasilkan kebocoran spektrum.
-
-1. Periksa timestamp atau laju timer, urutan data, saturasi dan blok yang hilang.
-2. Kurangi mean sinyal. Gunakan rectangular window untuk rekaman koheren. Jika tidak koheren, mulai dengan Hann.
-3. Hitung FFT dan ambil spektrum satu sisi untuk input real. Untuk bin selain DC dan Nyquist, amplitudo puncak satu sinus tepat di pusat bin adalah $2|X[k]|/\sum_n w[n]$ untuk FFT tanpa normalisasi.
-4. Bagi amplitudo puncak sinus dengan $\sqrt2$ untuk RMS. Untuk perkiraan daya noise, gunakan normalisasi energi window berbasis $\sum w[n]^2$. Koreksi amplitudo dan koreksi noise berbeda.
-5. Kelompokkan seluruh main lobe fundamental serta harmonisa. Hindari memasukkan leakage fundamental ke noise. Lipat harmonisa di atas Nyquist menggunakan rumus aliasing Bab 2.
-
-![Ilustrasi spektrum relatif. Tinggi setiap komponen menunjukkan level terhadap fundamental.](Resources/ADC/spectrum.svg)
-
-*Ilustrasi spektrum relatif. Tinggi setiap komponen menunjukkan level terhadap fundamental.*
-
-Sebagai contoh, harmonisa ketiga input 21 kHz pada 100 kS/s secara fisik berada di 63 kHz dan muncul di 37 kHz. Jika garis 37 kHz dianggap noise acak, hasil THD dan SNR sama-sama keliru. Zero padding memperhalus tampilan grafik, sedangkan kemampuan memisahkan dua frekuensi tetap bergantung pada panjang rekaman dan window.
-
-### 10.3 SNR, THD, SINAD, ENOB dan SFDR
-
-Gunakan besaran RMS yang sudah dinormalisasi secara konsisten. Misalkan $S$ adalah fundamental, $H$ akar jumlah kuadrat harmonisa yang dipilih, $N_r$ noise tanpa DC, fundamental dan harmonisa tersebut, serta $P$ amplitudo spur terbesar selain DC dan fundamental.
-
-| Parameter | Rumus | Interpretasi |
-|---|---|---|
-| SNR | $20\log_{10}(S/N_r)$ | Rasio fundamental terhadap noise |
-| THD | $20\log_{10}(H/S)$ | Total harmonisa relatif terhadap fundamental |
-| SINAD | $20\log_{10}(S/\sqrt{N_r^2+H^2})$ | Pengaruh gabungan noise dan distorsi |
-| ENOB | $(SINAD-1{,}76)/6{,}02$ | Perkiraan bit efektif untuk sinus mendekati full scale |
-| SFDR | $20\log_{10}(S/P)$ | Jarak ke komponen pengganggu terbesar dalam dBc |
-
-**Contoh numerik** — gunakan fundamental 1,000 V RMS, noise 0,8 mV RMS, harmonisa kedua 0,3 mV RMS dan ketiga 0,4 mV RMS. Misalkan tidak ada spur individual lain yang lebih besar dari 0,4 mV.
-
-- $H=\sqrt{0{,}3^2+0{,}4^2}=0{,}5$ mV RMS.
-- SNR = 61,94 dB dan THD = −66,02 dB.
-- Noise dan distorsi gabungan = 0,9434 mV RMS. SINAD = 60,51 dB.
-- ENOB dari SINAD langsung sekitar 9,76 bit. SFDR = 67,96 dBc.
-
-Untuk 3,30 V full scale, sinus maksimum ideal sekitar 1,167 V RMS. Input 1 V RMS berada sekitar −1,34 dBFS. Laporkan level ini bersama ENOB. Jika melaporkan ENOB yang dinormalisasi terhadap full scale dengan asumsi daya error tetap, tambahkan 1,34 dB ke SINAD sebelum menghitung. Cantumkan metode, bandwidth dan jumlah harmonisa. Lihat [Analog Devices MT-003](https://www.analog.com/media/en/training-seminars/tutorials/MT-003.pdf).
-
-### 10.4 Perbandingan konfigurasi dan kalibrasi sistem
-
-Uji satu variabel setiap kali. Pertahankan amplitudo dan frekuensi sumber, beban, penguatan, filter, titik ground dan bandwidth analisis. Saat membandingkan dua sample rate, gunakan durasi pengamatan yang sama atau jelaskan perbedaan jarak bin. Bandingkan noise dalam bandwidth yang sama.
-
-| Pengujian | Variabel yang diubah | Hasil yang diperiksa |
-|---|---|---|
-| DC tetap | Sampling time 1,5 sampai 239,5 siklus | Bias dan sebaran kode |
-| Sinus tetap | Satu ADC vs fast interleaved | Citra spektrum, SINAD dan urutan data |
-| Dua jalur | Frekuensi sumber | Gain relatif dan perbedaan fase |
-| Stabilitas | Waktu setelah power-up | Drift VDDA dan offset |
-
-Kalibrasi dua titik untuk seluruh jalur menggunakan tegangan terukur $V_a,V_b$ dan mean kode $D_a,D_b$.
-
-$$
-V(D)=V_a+(D-D_a)\frac{V_b-V_a}{D_b-D_a}.
-$$
-
-Contoh $V_a=0{,}300$ V, $D_a=382$, $V_b=2{,}900$ V dan $D_b=3592$. Untuk $D=1987$, hasilnya 1,600 V. Uji di 1,0 dan 2,2 V untuk melihat residu. Simpan koefisien per jalur dan per gain. Ulangi bila referensi atau rangkaian berubah.
-
-### 10.5 Format pencatatan hasil
-
-| Parameter | Kondisi atau nilai target | Hasil pengukuran |
-|---|---|---|
-| Papan, firmware dan suhu | Revisi dan commit | — |
-| VDDA dan sumber referensi | 3,30 V nominal | — |
-| ADCCLK, mode, rank dan sampling time | 12 MHz, satu rank, 55,5 siklus | — |
-| Timer dan jumlah sampel | 100 kS/s, 1.024 sampel | — |
-| Frekuensi, Vpp dan bias pada pin | Catat dari sumber | — |
-| Mean, noise RMS, minimum dan maksimum | Kode dan mV | — |
-| Window, bandwidth dan harmonisa | Nyatakan metode | — |
-| SINAD, ENOB dan SFDR | dB, bit, dBc | — |
-| Blok hilang dan error DMA | Target nol | — |
-
-Bedakan variasi pengulangan dari ketidakpastian referensi. Jika dua komponen ketidakpastian standar independen masing-masing 0,4 mV dan 0,7 mV, gabungannya $\sqrt{0{,}4^2+0{,}7^2}=0{,}806$ mV. Jangan langsung memasukkan batas maksimum datasheet sebagai simpangan baku. Tentukan model distribusinya dan periksa korelasi, terutama saat dua kanal memakai VDDA yang sama.
-
-## 11. Penerapan pada pengukuran impedansi dan tomografi
-
-### 11.1 Sinkronisasi sumber dan ADC
+### 10.1 Sinkronisasi sumber dan ADC
 
 ```mermaid
 flowchart LR
@@ -827,7 +704,7 @@ Clock MCLK pada [AD9833](TN5-ad9833-dan-komunikasi-spi-pada-mikrokontroler.md) m
 
 Gunakan satu referensi clock bila desain memungkinkan, ukur frekuensi aktual atau rekam jalur referensi bersamaan. Untuk rasio tegangan dan arus, fase awal bersama dapat saling menghilangkan jika kedua jalur memakai blok serta referensi demodulasi yang sama. Ketidakcocokan filter dan perbedaan waktu sampling tetap perlu dikalibrasi.
 
-### 11.2 Dari kode ADC ke tegangan dan arus
+### 10.2 Dari kode ADC ke tegangan dan arus
 
 Untuk penguat tegangan dengan gain $G_V$, jalur arus dengan gain $G_I$ serta resistor shunt $R_s$,
 
@@ -844,92 +721,7 @@ Jika tegangan setelah pengurangan bias pada ADC1 adalah 0,8 V dan gain 2, tegang
 
 Jika ADC arus mengambil sampel $\Delta t$ lebih lambat tetapi diperlakukan seolah bersamaan, komponen arus untuk konvensi $e^{j\omega t}$ mendapat tambahan fase $+\omega\Delta t$. Fase $V/I$ terukur menjadi terlalu kecil sebesar $\omega\Delta t$. Pada 10 kHz, selisih 1 µs memberi 3,6°, dan selisih 5,667 µs pada contoh scan memberi 20,4°. Arah koreksi berbalik jika urutan kanal ditukar.
 
-### 11.3 Demodulasi I/Q dan validasi beban
-
-Gunakan konvensi yang konsisten dengan [TN3 tentang pengukuran impedansi](TN3-pengukuran-impedansi-dengan-demodulasi-iq.md). Untuk satu bin koheren $k$ dan $N$ sampel, fasor dengan skala amplitudo puncak adalah
-
-$$
-X=\frac{2}{N}\sum_{n=0}^{N-1}x[n]\left[\cos(2\pi kn/N)-j\sin(2\pi kn/N)\right].
-$$
-
-Contoh berikut menggunakan [adc_math.h](Resources/ADC/adc_math.h). Ambil 1.000 pasangan simultan pada 100 kS/s dan sumber koheren 1 kHz sehingga $k=10$. Siapkan buffer 1.000 kata dan ubah panjang DMA bila menggunakan fungsi pada Bab 9. Salin hanya pasangan yang berasal dari blok lengkap dan stabil.
-
-```c
-#include "adc_math.h"
-#include <stdbool.h>
-
-bool impedance_1k(const uint32_t *data, double *zr, double *zi)
-{
-    static uint16_t v[1000], i[1000];
-    for (unsigned n = 0; n < 1000; ++n) {
-        v[n] = data[n] & 0xFFFU;
-        i[n] = (data[n] >> 16) & 0xFFFU;
-    }
-    iq_t V = adc_bin(v, 1000, 10);
-    iq_t I = adc_bin(i, 1000, 10);
-    double den = I.re * I.re + I.im * I.im;
-    if (den < 25.0) return false;
-    double scale = 10.0 * 10.0 / 2.0; /* GI × Rs / GV */
-    *zr = scale * (V.re * I.re + V.im * I.im) / den;
-    *zi = scale * (V.im * I.re - V.re * I.im) / den;
-    return true;
-}
-```
-
-Hasil berada dalam ohm jika skala volt per kode kedua ADC sama. Pada bin koheren non-DC, bias konstan hilang dalam penjumlahan. Untuk rekaman tidak koheren, estimasikan bias, gunakan frekuensi aktual, dan evaluasi leakage. Ambang lima kode puncak di atas hanya contoh. Tentukan batas arus minimum dari noise aktual, cek clipping, dan tolak rekaman bermasalah.
-
-Fungsi `adc_bin` memanggil sin dan cos untuk memudahkan pembacaan rumus. Cortex-M3 tidak memiliki FPU. Lakukan perhitungan sesudah akuisisi untuk latihan, sertakan `libm`, lalu ukur waktu eksekusi. Untuk proses kontinu gunakan tabel referensi yang sudah dihitung, accumulator dengan rentang memadai dan pemeriksaan overflow. Buffer input 4.000 byte dan dua array tambahan 4.000 byte perlu diperhitungkan dalam anggaran SRAM.
-
-**Uji resistor** — gunakan resistor terukur 1 kΩ. Bila hasil 980 Ω ∠−2°, faktor koreksi kompleks untuk konfigurasi tersebut sekitar 1,0204 ∠+2°. Uji dengan resistor kedua. Satu faktor per frekuensi hanya mengompensasi error multiplikatif yang stabil.
-
-**Uji RC seri** — untuk $R=1$ kΩ, $C=100$ nF dan $f=1$ kHz, $Z=R-j/(2\pi fC)=1000-j1591{,}55$ Ω. Magnitudo sekitar 1.879,64 Ω dan fase −57,86°. Jika tanda fase terbalik, periksa polaritas penguat arus, urutan kanal dan tanda komponen kuadratur.
-
-### 11.4 Perpindahan kanal tomografi
-
-Saat multiplexer berpindah, muatan parasitik, impedansi objek dan respons penguat dapat menimbulkan transien lebih panjang daripada sampling time ADC. Ukur respons langkah pada pasangan kanal dengan perubahan terbesar. Tetapkan batas galat, misalnya 0,1% dari nilai stabil, lalu tentukan waktu tunggu yang memenuhi batas tersebut.
-
-```mermaid
-flowchart LR
- A["Pilih jalur"] --> B["Tunggu settling"]
- B --> C["Buang sampel transien"]
- C --> D["Rekam N pasangan"]
- D --> E["Periksa clipping dan arus"]
- E --> F["Hitung Z dan simpan indeks"]
- F --> A
-```
-
-Jika settling terukur 120 µs pada 100 kS/s, buang sedikitnya 12 pasangan bila ADC terus berjalan sejak perpindahan. Bila timer baru dimulai setelah menunggu 120 µs, hindari menghitung waktu yang sama dua kali. Tambahkan margin berdasarkan pengukuran. Dengan 1.000 pasangan valid, durasi minimum satu konfigurasi sekitar 10,12 ms. Untuk 16 konfigurasi, satu putaran membutuhkan sedikitnya 161,92 ms atau sekitar 6,18 putaran/s sebelum overhead switching dan pemrosesan.
-
-## 12. Diagnosis dan referensi
-
-### 12.1 Gejala, pemeriksaan dan tindakan
-
-| Gejala | Pemeriksaan pertama | Tindakan lanjutan |
-|---|---|---|
-| Selalu nol | Ukur PA1 terhadap VSSA | Periksa GPIO analog, kanal, ADON dan EOC |
-| Selalu 4095 | Periksa tegangan pin dan VDDA | Kurangi gain atau bias dan periksa alignment |
-| Nilai mengikuti kanal sebelumnya | Ubah urutan rank | Perpanjang sampling atau gunakan buffer penguat |
-| Polling timeout | Periksa SWSTART atau EXTTRIG dan timer | Pastikan tick HAL berjalan dan DR tidak dibaca debugger |
-| Hanya satu blok masuk | Periksa CNDTR dan mode normal | Siapkan ulang transfer atau pilih circular |
-| DMA tidak bergerak | Periksa clock, kanal, EN dan CR2.DMA | Cocokkan CPAR dengan ADC1_DR dan CMAR dengan array |
-| Callback tidak dipanggil | Periksa HTIF, TCIF, TEIF dan NVIC | Telusuri handler DMA, handle HAL dan callback |
-| Data bergeser satu kanal | Periksa panjang sequence dan buffer | Mulai ulang pada batas rank dan cek lebar transfer |
-| Sampel ganjil-genap terbalik | Periksa urutan ADC2 lalu ADC1 | Uji dengan ramp dan periksa ekstraksi 32 bit |
-| Frekuensi tepat dua kali target | Periksa pengali clock timer APB | Hitung kembali PSC dan ARR |
-| Amplitudo turun pada frekuensi tinggi | Ukur sinyal sebelum dan sesudah filter | Periksa bandwidth, settling dan respons sumber |
-| Fase berubah antarblok | Periksa koherensi clock dan sampel hilang | Gunakan referensi simultan dan validasi urutan blok |
-| Spur dekat setengah sample rate | Bandingkan mean ADC1 dan ADC2 | Kalibrasi offset per ADC dan ulangi uji |
-
-### 12.2 Urutan pemeriksaan di meja kerja
-
-1. **Pin dan catu** — ukur VDDA, VSSA, bias, Vpp dan rentang input dengan multimeter dan osiloskop.
-2. **Satu konversi** — baca satu tegangan DC melalui polling. Periksa register konfigurasi tanpa membaca DR terus-menerus.
-3. **Waktu** — ukur periode timer. Periksa apakah jumlah hasil sesuai frekuensi trigger dikalikan jumlah rank.
-4. **RAM** — pakai DMA normal untuk satu blok. Jangan mulai dari circular jika susunan sampel masih diragukan.
-5. **Dua ADC** — beri level yang berbeda pada dua pin untuk simultaneous atau satu sinus pada fast interleaved. Periksa kedua halfword.
-6. **Validasi sistem** — gunakan resistor lalu RC, ulangi pada beberapa frekuensi dan catat variasi antarpengulangan.
-
-### 12.3 Ringkasan fungsi dan persamaan
+## 11. API / Function Reference
 
 | Operasi | HAL STM32F1 | LL STM32F1 |
 |---|---|---|
@@ -952,26 +744,8 @@ Jika settling terukur 120 µs pada 100 kS/s, buang sedikitnya 12 pasangan bila A
 | Besar selisih fase | $360 f\Delta t$ | derajat |
 | Impedansi kompleks | $Z=V/I$ | Ω |
 
-### 12.4 Berkas latihan
 
-| Berkas | Isi |
-|---|---|
-| [adc_hal.c](Resources/ADC/adc_hal.c) | Polling, interrupt, DMA periodik dan dual simultaneous |
-| [adc_ll.c](Resources/ADC/adc_ll.c) | Kalibrasi, polling, DMA circular, handler dan fast interleaved |
-| [adc_math.h](Resources/ADC/adc_math.h) | Konversi mV, pengurutan sampel dan perhitungan satu bin I/Q |
-| [adc_test.c](Resources/ADC/adc_test.c) | Uji fungsi matematika menggunakan data sintetis |
-
-Untuk menjalankan uji matematika dari direktori repositori pada komputer dengan GCC, gunakan perintah berikut. Program selesai dengan status nol jika semua assertion terpenuhi. Jangan tambahkan `adc_test.c` ke target firmware karena berkas ini memiliki fungsi `main` sendiri.
-
-```sh
-cd Elektro/Resources/ADC
-gcc -std=c11 -Wall -Wextra -Werror adc_test.c -lm -o /tmp/adc_test
-/tmp/adc_test
-```
-
-Modul HAL dan LL merupakan contoh integrasi untuk proyek CubeMX. Konfigurasi clock, GPIO, timer, DMA, NVIC serta startup mengikuti skenario yang dipilih. Uji kompilasi modul dan uji matematika tidak membuktikan koneksi fisik atau performa analog. Gunakan langkah pada Bab 12.2 untuk validasi perangkat.
-
-### Acuan teknis
+### Referensi
 
 - [DS5319 — STM32F103x8/xB](https://www.st.com/resource/en/datasheet/stm32f103c8.pdf), khususnya pinout LQFP48, Tabel 47–51 dan diagram input analog.
 - [RM0008 — Reference manual](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf), khususnya Bab 11, register DMA, RCC dan timer.
