@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="136" viewBox="0 0 900 136"><rect width="900" height="136" fill="#f3f7fa"/>
+<rect x="12" y="14" width="198" height="76" fill="#183952" rx="4"/>
+<text x="111" y="44" text-anchor="middle" font-family="sans-serif" font-size="20" fill="white">Kode aplikasi</text>
+<text x="111" y="72" text-anchor="middle" font-family="sans-serif" font-size="17" fill="white">osDelay(100)</text>
+<text x="223" y="58" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#183952">→</text>
+<rect x="237" y="14" width="198" height="76" fill="#006e65" rx="4"/>
+<text x="336" y="44" text-anchor="middle" font-family="sans-serif" font-size="20" fill="white">CMSIS-RTOS2</text>
+<text x="336" y="72" text-anchor="middle" font-family="sans-serif" font-size="17" fill="white">cmsis_os2.c</text>
+<text x="448" y="58" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#183952">→</text>
+<rect x="462" y="14" width="198" height="76" fill="#2658a3" rx="4"/>
+<text x="561" y="44" text-anchor="middle" font-family="sans-serif" font-size="20" fill="white">FreeRTOS</text>
+<text x="561" y="72" text-anchor="middle" font-family="sans-serif" font-size="17" fill="white">vTaskDelay(100)</text>
+<text x="673" y="58" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#183952">→</text>
+<rect x="687" y="14" width="198" height="76" fill="#183952" rx="4"/>
+<text x="786" y="44" text-anchor="middle" font-family="sans-serif" font-size="20" fill="white">Cortex-M3</text>
+<text x="786" y="72" text-anchor="middle" font-family="sans-serif" font-size="17" fill="white">SysTick dan PendSV</text>
+<text x="450" y="119" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#183952">Task menunggu 100 tick. Scheduler memilih task lain yang siap berjalan.</text></svg>

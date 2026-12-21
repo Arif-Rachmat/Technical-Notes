@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="207" viewBox="0 0 900 207"><rect width="900" height="207" fill="#f3f7fa"/>
+<text x="65" y="42" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#183952">PC13</text>
+<path d="M120 23 H490.0 v25 H860.0 v-25" fill="none" stroke="#006e65" stroke-width="3"/>
+<text x="65" y="95" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#183952">PA0</text>
+<path d="M120 76 H305.0 v25 H490.0 v-25 H675.0 v25 H860.0 v-25" fill="none" stroke="#2658a3" stroke-width="3"/>
+<text x="65" y="148" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#183952">PA1</text>
+<path d="M120 129 H157.0 v25 H194.0 v-25 H231.0 v25 H268.0 v-25 H305.0 v25 H342.0 v-25 H379.0 v25 H416.0 v-25 H453.0 v25 H490.0 v-25 H527.0 v25 H564.0 v-25 H601.0 v25 H638.0 v-25 H675.0 v25 H712.0 v-25 H749.0 v25 H786.0 v-25 H823.0 v25 H860.0 v-25" fill="none" stroke="#af4622" stroke-width="3"/>
+<text x="120" y="186" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#183952">0</text>
+<text x="305" y="186" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#183952">500</text>
+<text x="490" y="186" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#183952">1000</text>
+<text x="675" y="186" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#183952">1500</text>
+<text x="860" y="186" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#183952">2000</text>
+<text x="60" y="186" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#183952">ms</text></svg>
