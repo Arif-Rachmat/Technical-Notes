@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 322" width="1000" height="322"><title>SPI mode 2   /   0x2100   •   garis jingga = sampel pada tepi turun</title>
+<rect x="0" y="0" width="1000" height="322" rx="6" fill="#f4f8fb"/>
+<rect x="0" y="0" width="1000" height="52" rx="6" fill="#142e46"/>
+<text x="500" y="34" fill="white" font-size="23" text-anchor="middle" font-family="sans-serif">SPI mode 2   /   0x2100   •   garis jingga = sampel pada tepi turun</text>
+<text x="63" y="105" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">FSYNC</text>
+<text x="63" y="180" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">SCLK</text>
+<text x="63" y="255" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">SDATA</text>
+<path d="M118 87L142 87" stroke="#142e46" stroke-width="3"/>
+<path d="M142 87L142 119" stroke="#142e46" stroke-width="3"/>
+<path d="M142 119L945 119" stroke="#142e46" stroke-width="3"/>
+<path d="M945 119L945 87" stroke="#142e46" stroke-width="3"/>
+<path d="M945 87L970 87" stroke="#142e46" stroke-width="3"/>
+<path d="M118 163L175 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M175 163L175 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M175 195L199 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M199 195L199 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M199 163L223 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M223 163L223 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M223 195L247 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M247 195L247 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M247 163L271 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M271 163L271 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M271 195L295 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M295 195L295 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M295 163L319 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M319 163L319 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M319 195L343 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M343 195L343 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M343 163L367 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M367 163L367 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M367 195L391 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M391 195L391 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M391 163L415 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M415 163L415 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M415 195L439 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M439 195L439 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M439 163L463 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M463 163L463 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M463 195L487 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M487 195L487 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M487 163L511 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M511 163L511 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M511 195L535 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M535 195L535 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M535 163L559 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M559 163L559 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M559 195L583 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M583 195L583 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M583 163L607 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M607 163L607 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M607 195L631 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M631 195L631 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M631 163L655 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M655 163L655 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M655 195L679 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M679 195L679 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M679 163L703 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M703 163L703 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M703 195L727 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M727 195L727 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M727 163L751 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M751 163L751 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M751 195L775 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M775 195L775 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M775 163L799 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M799 163L799 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M799 195L823 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M823 195L823 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M823 163L847 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M847 163L847 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M847 195L871 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M871 195L871 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M871 163L895 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M895 163L895 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M895 195L919 195" stroke="#285eb4" stroke-width="3"/>
+<path d="M919 195L919 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M919 163L970 163" stroke="#285eb4" stroke-width="3"/>
+<path d="M118 238L151 238" stroke="#00786e" stroke-width="3"/>
+<path d="M151 238L151 270" stroke="#00786e" stroke-width="3"/>
+<path d="M151 270L199 270" stroke="#00786e" stroke-width="3"/>
+<path d="M199 270L199 270" stroke="#00786e" stroke-width="3"/>
+<path d="M199 270L247 270" stroke="#00786e" stroke-width="3"/>
+<path d="M247 270L247 238" stroke="#00786e" stroke-width="3"/>
+<path d="M247 238L295 238" stroke="#00786e" stroke-width="3"/>
+<path d="M295 238L295 270" stroke="#00786e" stroke-width="3"/>
+<path d="M295 270L343 270" stroke="#00786e" stroke-width="3"/>
+<path d="M343 270L343 270" stroke="#00786e" stroke-width="3"/>
+<path d="M343 270L391 270" stroke="#00786e" stroke-width="3"/>
+<path d="M391 270L391 270" stroke="#00786e" stroke-width="3"/>
+<path d="M391 270L439 270" stroke="#00786e" stroke-width="3"/>
+<path d="M439 270L439 270" stroke="#00786e" stroke-width="3"/>
+<path d="M439 270L487 270" stroke="#00786e" stroke-width="3"/>
+<path d="M487 270L487 238" stroke="#00786e" stroke-width="3"/>
+<path d="M487 238L535 238" stroke="#00786e" stroke-width="3"/>
+<path d="M535 238L535 270" stroke="#00786e" stroke-width="3"/>
+<path d="M535 270L583 270" stroke="#00786e" stroke-width="3"/>
+<path d="M583 270L583 270" stroke="#00786e" stroke-width="3"/>
+<path d="M583 270L631 270" stroke="#00786e" stroke-width="3"/>
+<path d="M631 270L631 270" stroke="#00786e" stroke-width="3"/>
+<path d="M631 270L679 270" stroke="#00786e" stroke-width="3"/>
+<path d="M679 270L679 270" stroke="#00786e" stroke-width="3"/>
+<path d="M679 270L727 270" stroke="#00786e" stroke-width="3"/>
+<path d="M727 270L727 270" stroke="#00786e" stroke-width="3"/>
+<path d="M727 270L775 270" stroke="#00786e" stroke-width="3"/>
+<path d="M775 270L775 270" stroke="#00786e" stroke-width="3"/>
+<path d="M775 270L823 270" stroke="#00786e" stroke-width="3"/>
+<path d="M823 270L823 270" stroke="#00786e" stroke-width="3"/>
+<path d="M823 270L871 270" stroke="#00786e" stroke-width="3"/>
+<path d="M871 270L871 270" stroke="#00786e" stroke-width="3"/>
+<path d="M871 270L970 270" stroke="#00786e" stroke-width="3"/>
+<path d="M175 135L175 277" stroke="#bb4c22" stroke-width="1.6"/>
+<text x="175" y="300" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">0</text>
+<path d="M223 135L223 277" stroke="#bb4c22" stroke-width="1.6"/>
+<text x="223" y="300" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">0</text>
+<path d="M271 135L271 277" stroke="#bb4c22" stroke-width="1.6"/>
+<text x="271" y="300" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">1</text>
+<path d="M319 135L319 277" stroke="#bb4c22" stroke-width="1.6"/>
+<text x="319" y="300" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">0</text>
+<path d="M367 135L367 277" stroke="#bb4c22" stroke-width="1.6"/>
+<text x="367" y="300" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">0</text>
+<path d="M415 135L415 277" stroke="#bb4c22" stroke-width="1.6"/>
+<text x="415" y="300" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">0</text>
+<path d="M463 135L463 277" stroke="#bb4c22" stroke-width="1.6"/>
+<text x="463" y="300" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">0</text>
+<path d="M511 135L511 277" stroke="#bb4c22" stroke-width="1.6"/>
+<text x="511" y="300" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">1</text>
+<path d="M559 135L559 277" stroke="#bb4c22" stroke-width="1.6"/>
+<text x="559" y="300" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">0</text>
+<path d="M607 135L607 277" stroke="#bb4c22" stroke-width="1.6"/>
+<text x="607" y="300" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">0</text>
+<path d="M655 135L655 277" stroke="#bb4c22" stroke-width="1.6"/>
+<text x="655" y="300" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">0</text>
+<path d="M703 135L703 277" stroke="#bb4c22" stroke-width="1.6"/>
+<text x="703" y="300" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">0</text>
+<path d="M751 135L751 277" stroke="#bb4c22" stroke-width="1.6"/>
+<text x="751" y="300" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">0</text>
+<path d="M799 135L799 277" stroke="#bb4c22" stroke-width="1.6"/>
+<text x="799" y="300" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">0</text>
+<path d="M847 135L847 277" stroke="#bb4c22" stroke-width="1.6"/>
+<text x="847" y="300" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">0</text>
+<path d="M895 135L895 277" stroke="#bb4c22" stroke-width="1.6"/>
+<text x="895" y="300" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">0</text>
+<text x="175" y="146" fill="#bb4c22" font-size="15" text-anchor="middle" font-family="sans-serif">D15</text>
+<text x="895" y="146" fill="#bb4c22" font-size="15" text-anchor="middle" font-family="sans-serif">D0</text></svg>

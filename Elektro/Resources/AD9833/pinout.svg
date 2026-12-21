@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 335" width="1000" height="335"><title>AD9833   /   MSOP-10   •   tampak atas</title>
+<rect x="0" y="0" width="1000" height="335" rx="6" fill="#f4f8fb"/>
+<rect x="0" y="0" width="1000" height="52" rx="6" fill="#142e46"/>
+<text x="500" y="34" fill="white" font-size="23" text-anchor="middle" font-family="sans-serif">AD9833   /   MSOP-10   •   tampak atas</text>
+<rect x="332" y="73" width="336" height="240" rx="6" fill="#142e46"/>
+<text x="500" y="202" fill="white" font-size="32" text-anchor="middle" font-family="sans-serif">AD9833</text>
+<text x="361" y="107" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">●</text>
+<rect x="251" y="81" width="80" height="32" rx="6" fill="#00786e"/>
+<text x="291" y="104" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">1</text>
+<text x="170" y="104" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">COMP</text>
+<rect x="669" y="81" width="80" height="32" rx="6" fill="#00786e"/>
+<text x="709" y="104" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">10</text>
+<text x="830" y="104" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">VOUT</text>
+<rect x="251" y="126" width="80" height="32" rx="6" fill="#00786e"/>
+<text x="291" y="149" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">2</text>
+<text x="170" y="149" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">VDD</text>
+<rect x="669" y="126" width="80" height="32" rx="6" fill="#00786e"/>
+<text x="709" y="149" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">9</text>
+<text x="830" y="149" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">AGND</text>
+<rect x="251" y="171" width="80" height="32" rx="6" fill="#00786e"/>
+<text x="291" y="194" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">3</text>
+<text x="170" y="194" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">CAP/2.5V</text>
+<rect x="669" y="171" width="80" height="32" rx="6" fill="#00786e"/>
+<text x="709" y="194" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">8</text>
+<text x="830" y="194" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">FSYNC</text>
+<rect x="251" y="216" width="80" height="32" rx="6" fill="#00786e"/>
+<text x="291" y="239" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">4</text>
+<text x="170" y="239" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">DGND</text>
+<rect x="669" y="216" width="80" height="32" rx="6" fill="#00786e"/>
+<text x="709" y="239" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">7</text>
+<text x="830" y="239" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">SCLK</text>
+<rect x="251" y="261" width="80" height="32" rx="6" fill="#00786e"/>
+<text x="291" y="284" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">5</text>
+<text x="170" y="284" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">MCLK</text>
+<rect x="669" y="261" width="80" height="32" rx="6" fill="#00786e"/>
+<text x="709" y="284" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">6</text>
+<text x="830" y="284" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">SDATA</text></svg>

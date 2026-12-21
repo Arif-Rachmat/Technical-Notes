@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 220" width="1000" height="220"><title>Urutan startup   /   sinus 1 kHz dengan MCLK 25 MHz</title>
+<rect x="0" y="0" width="1000" height="220" rx="6" fill="#f4f8fb"/>
+<rect x="0" y="0" width="1000" height="52" rx="6" fill="#142e46"/>
+<text x="500" y="34" fill="white" font-size="23" text-anchor="middle" font-family="sans-serif">Urutan startup   /   sinus 1 kHz dengan MCLK 25 MHz</text>
+<rect x="20" y="80" width="168" height="77" rx="6" fill="#285eb4"/>
+<text x="104" y="128" fill="white" font-size="25" text-anchor="middle" font-family="sans-serif">0x2100</text>
+<text x="104" y="191" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">RESET</text>
+<text x="203" y="123" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">→</text>
+<rect x="218" y="80" width="168" height="77" rx="6" fill="#00786e"/>
+<text x="302" y="128" fill="white" font-size="25" text-anchor="middle" font-family="sans-serif">0x69F1</text>
+<text x="302" y="191" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">FREQ0 bawah</text>
+<text x="401" y="123" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">→</text>
+<rect x="416" y="80" width="168" height="77" rx="6" fill="#00786e"/>
+<text x="500" y="128" fill="white" font-size="25" text-anchor="middle" font-family="sans-serif">0x4000</text>
+<text x="500" y="191" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">FREQ0 atas</text>
+<text x="599" y="123" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">→</text>
+<rect x="614" y="80" width="168" height="77" rx="6" fill="#00786e"/>
+<text x="698" y="128" fill="white" font-size="25" text-anchor="middle" font-family="sans-serif">0xC000</text>
+<text x="698" y="191" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">PHASE0</text>
+<text x="797" y="123" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">→</text>
+<rect x="812" y="80" width="168" height="77" rx="6" fill="#285eb4"/>
+<text x="896" y="128" fill="white" font-size="25" text-anchor="middle" font-family="sans-serif">0x2000</text>
+<text x="896" y="191" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">RUN</text></svg>

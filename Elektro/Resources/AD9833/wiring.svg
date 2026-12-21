@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 364" width="1000" height="364"><title>Antarmuka tiga kawat   •   modul dengan osilator sendiri</title>
+<rect x="0" y="0" width="1000" height="364" rx="6" fill="#f4f8fb"/>
+<rect x="0" y="0" width="1000" height="52" rx="6" fill="#142e46"/>
+<text x="500" y="34" fill="white" font-size="23" text-anchor="middle" font-family="sans-serif">Antarmuka tiga kawat   •   modul dengan osilator sendiri</text>
+<rect x="45" y="78" width="250" height="255" rx="6" fill="#142e46"/>
+<rect x="705" y="78" width="250" height="255" rx="6" fill="#00786e"/>
+<text x="170" y="112" fill="white" font-size="24" text-anchor="middle" font-family="sans-serif">Mikrokontroler</text>
+<text x="830" y="112" fill="white" font-size="24" text-anchor="middle" font-family="sans-serif">Modul AD9833</text>
+<text x="170" y="163" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">GPIO</text>
+<text x="830" y="163" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">FSYNC</text>
+<path d="M295 157L705 157" stroke="#142e46" stroke-width="2"/>
+<text x="500" y="149" fill="#285eb4" font-size="19" text-anchor="middle" font-family="sans-serif">aktif rendah</text>
+<text x="694" y="163" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">▶</text>
+<text x="170" y="213" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">SCK</text>
+<text x="830" y="213" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">SCLK</text>
+<path d="M295 207L705 207" stroke="#142e46" stroke-width="2"/>
+<text x="500" y="199" fill="#285eb4" font-size="19" text-anchor="middle" font-family="sans-serif">clock serial</text>
+<text x="694" y="213" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">▶</text>
+<text x="170" y="263" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">MOSI</text>
+<text x="830" y="263" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">SDATA</text>
+<path d="M295 257L705 257" stroke="#142e46" stroke-width="2"/>
+<text x="500" y="249" fill="#285eb4" font-size="19" text-anchor="middle" font-family="sans-serif">data MSB dahulu</text>
+<text x="694" y="263" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">▶</text>
+<text x="170" y="313" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">GND</text>
+<text x="830" y="313" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">GND</text>
+<path d="M295 307L705 307" stroke="#142e46" stroke-width="2"/>
+<text x="500" y="299" fill="#285eb4" font-size="19" text-anchor="middle" font-family="sans-serif">acuan bersama</text></svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 268" width="1000" height="268"><title>DDS   /   setiap tepi naik MCLK memajukan fase</title>
+<rect x="0" y="0" width="1000" height="268" rx="6" fill="#f4f8fb"/>
+<rect x="0" y="0" width="1000" height="52" rx="6" fill="#142e46"/>
+<text x="500" y="34" fill="white" font-size="23" text-anchor="middle" font-family="sans-serif">DDS   /   setiap tepi naik MCLK memajukan fase</text>
+<rect x="20" y="119" width="160" height="89" rx="6" fill="#285eb4"/>
+<text x="100.0" y="155" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">FREQ0 / 1</text>
+<text x="100.0" y="185" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">N • 28 bit</text>
+<rect x="214" y="119" width="175" height="89" rx="6" fill="#00786e"/>
+<text x="301.5" y="155" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">Akumulator</text>
+<text x="301.5" y="185" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">modulo 2²⁸</text>
+<text x="197" y="171" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">→</text>
+<rect x="423" y="119" width="156" height="89" rx="6" fill="#285eb4"/>
+<text x="501.0" y="155" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">+ fase</text>
+<text x="501.0" y="185" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">P • 12 bit</text>
+<text x="406" y="171" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">→</text>
+<rect x="613" y="119" width="165" height="89" rx="6" fill="#00786e"/>
+<text x="695.5" y="155" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">Pemetaan</text>
+<text x="695.5" y="185" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">fase → sinus</text>
+<text x="596" y="171" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">→</text>
+<rect x="812" y="119" width="168" height="89" rx="6" fill="#285eb4"/>
+<text x="896.0" y="155" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">DAC 10 bit</text>
+<text x="896.0" y="185" fill="white" font-size="19" text-anchor="middle" font-family="sans-serif">→ VOUT</text>
+<text x="795" y="171" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">→</text>
+<text x="302" y="99" fill="#bb4c22" font-size="19" text-anchor="middle" font-family="sans-serif">MCLK ↓</text>
+<text x="500" y="99" fill="#bb4c22" font-size="19" text-anchor="middle" font-family="sans-serif">PHASE0 / 1 ↓</text>
+<text x="500" y="246" fill="#142e46" font-size="19" text-anchor="middle" font-family="sans-serif">SPI mengubah register. Osilator tetap berjalan saat bus serial diam.</text></svg>
