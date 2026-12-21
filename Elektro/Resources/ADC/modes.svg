@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 387" width="1000" height="387"><title>Satu pemicu   /   hasil konversi dan urutan data di RAM</title>
+<rect x="0" y="0" width="1000" height="387" fill="#f3f7fa" rx="4"/>
+<rect x="0" y="0" width="1000" height="51" fill="#16334d" rx="4"/>
+<text x="500" y="34" fill="white" text-anchor="middle" font-family="sans-serif" font-size="23">Satu pemicu   /   hasil konversi dan urutan data di RAM</text>
+<text x="115" y="111" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">Scan</text>
+<text x="289" y="94" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">ADC1</text>
+<text x="289" y="130" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">ADC2</text>
+<rect x="337" y="72" width="200" height="31" fill="#00796c" rx="4"/>
+<text x="437" y="94" fill="white" text-anchor="middle" font-family="sans-serif" font-size="19">A</text>
+<rect x="539" y="72" width="200" height="31" fill="#b84714" rx="4"/>
+<text x="639" y="94" fill="white" text-anchor="middle" font-family="sans-serif" font-size="19">B</text>
+<text x="858" y="108" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="22">A, B</text>
+<text x="115" y="206" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">Simultan</text>
+<text x="289" y="189" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">ADC1</text>
+<text x="289" y="225" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">ADC2</text>
+<rect x="337" y="167" width="200" height="31" fill="#00796c" rx="4"/>
+<text x="437" y="189" fill="white" text-anchor="middle" font-family="sans-serif" font-size="19">A</text>
+<rect x="337" y="203" width="200" height="31" fill="#2258b0" rx="4"/>
+<text x="437" y="225" fill="white" text-anchor="middle" font-family="sans-serif" font-size="19">B</text>
+<text x="858" y="203" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="22">B | A</text>
+<text x="115" y="301" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">Fast interleaved</text>
+<text x="289" y="284" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">ADC1</text>
+<text x="289" y="320" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">ADC2</text>
+<rect x="437" y="262" width="200" height="31" fill="#00796c" rx="4"/>
+<text x="537" y="284" fill="white" text-anchor="middle" font-family="sans-serif" font-size="19">A kedua</text>
+<rect x="337" y="298" width="200" height="31" fill="#2258b0" rx="4"/>
+<text x="437" y="320" fill="white" text-anchor="middle" font-family="sans-serif" font-size="19">A pertama</text>
+<text x="858" y="298" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="22">A₁ | A₂</text>
+<text x="500" y="372" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">Waktu →     •     pasangan 32 bit ditulis sebagai bagian atas | bawah</text></svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 280" width="1000" height="280"><title>DMA circular   /   512 sampel pada 100 kS/s</title>
+<rect x="0" y="0" width="1000" height="280" fill="#f3f7fa" rx="4"/>
+<rect x="0" y="0" width="1000" height="51" fill="#16334d" rx="4"/>
+<text x="500" y="34" fill="white" text-anchor="middle" font-family="sans-serif" font-size="23">DMA circular   /   512 sampel pada 100 kS/s</text>
+<text x="100" y="117" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">DMA menulis</text>
+<rect x="203" y="82" width="187" height="54" fill="#00796c" rx="4"/>
+<text x="296" y="117" fill="white" text-anchor="middle" font-family="sans-serif" font-size="22">A</text>
+<rect x="393" y="82" width="187" height="54" fill="#2258b0" rx="4"/>
+<text x="486" y="117" fill="white" text-anchor="middle" font-family="sans-serif" font-size="22">B</text>
+<rect x="583" y="82" width="187" height="54" fill="#00796c" rx="4"/>
+<text x="676" y="117" fill="white" text-anchor="middle" font-family="sans-serif" font-size="22">A</text>
+<rect x="773" y="82" width="187" height="54" fill="#2258b0" rx="4"/>
+<text x="866" y="117" fill="white" text-anchor="middle" font-family="sans-serif" font-size="22">B</text>
+<text x="100" y="191" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">CPU membaca</text>
+<rect x="203" y="156" width="187" height="54" fill="#637586" rx="4"/>
+<text x="296" y="191" fill="white" text-anchor="middle" font-family="sans-serif" font-size="22">—</text>
+<rect x="393" y="156" width="187" height="54" fill="#00796c" rx="4"/>
+<text x="486" y="191" fill="white" text-anchor="middle" font-family="sans-serif" font-size="22">A</text>
+<rect x="583" y="156" width="187" height="54" fill="#2258b0" rx="4"/>
+<text x="676" y="191" fill="white" text-anchor="middle" font-family="sans-serif" font-size="22">B</text>
+<rect x="773" y="156" width="187" height="54" fill="#00796c" rx="4"/>
+<text x="866" y="191" fill="white" text-anchor="middle" font-family="sans-serif" font-size="22">A</text>
+<text x="203" y="242" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">0</text>
+<text x="393" y="242" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">2,56</text>
+<text x="583" y="242" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">5,12</text>
+<text x="773" y="242" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">7,68</text>
+<text x="963" y="242" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">10,24</text>
+<text x="520" y="269" fill="#16334d" text-anchor="middle" font-family="sans-serif" font-size="19">Waktu (ms)    •    A = indeks 0–255, B = indeks 256–511</text></svg>
